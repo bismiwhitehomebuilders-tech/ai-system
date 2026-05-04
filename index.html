@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI PRO SYSTEM 😈</title>
+
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #0f172a;
+  color: white;
+}
+
+header {
+  padding: 15px;
+  text-align: center;
+  background: #020617;
+  font-size: 20px;
+}
+
+.search {
+  padding: 10px;
+  text-align: center;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  padding: 15px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: #334155;
+}
+
+iframe {
+  width: 100%;
+  height: 60vh;
+  border: none;
+  background: white;
+}
+
+.tools {
+  padding: 15px;
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #22c55e;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>⚡ AI PRO CONTROL SYSTEM</header>
+
+<div class="search">
+  <input type="text" placeholder="Search AI..." onkeyup="searchAI(this.value)">
+</div>
+
+<div class="grid" id="aiGrid">
+  <div class="card" onclick="openAI('https://chat.openai.com')">ChatGPT</div>
+  <div class="card" onclick="openAI('https://perplexity.ai')">Perplexity</div>
+  <div class="card" onclick="openAI('https://claude.ai')">Claude</div>
+  <div class="card" onclick="openAI('https://venice.ai')">Venice</div>
+  <div class="card" onclick="openAI('https://blackbox.ai')">Blackbox</div>
+  <div class="card" onclick="openAI('https://phind.com')">Phind</div>
+  <div class="card" onclick="openAI('https://poe.com')">Poe</div>
+  <div class="card" onclick="openAI('https://leonardo.ai')">Leonardo</div>
+  <div class="card" onclick="openAI('https://runwayml.com')">Runway</div>
+</div>
+
+<iframe id="viewer"></iframe>
+
+<div class="tools">
+  <h3>💾 Save Prompt</h3>
+  <textarea id="prompt"></textarea>
+  <button onclick="savePrompt()">Save</button>
+
+  <h3>⚡ Quick Commands</h3>
+  <button onclick="quick('Build me a website homepage')">Build Website</button>
+  <button onclick="quick('Find me clients near Kochi')">Find Clients</button>
+  <button onclick="quick('Fix my HTML CSS errors')">Fix Code</button>
+</div>
+
+<script>
+function openAI(url) {
+  document.getElementById("viewer").src = url;
+}
+
+function searchAI(value) {
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(value.toLowerCase()) ? "block" : "none";
+  });
+}
+
+function savePrompt() {
+  let text = document.getElementById("prompt").value;
+  localStorage.setItem("savedPrompt", text);
+  alert("Saved!");
+}
+
+window.onload = function() {
+  let saved = localStorage.getItem("savedPrompt");
+  if(saved) document.getElementById("prompt").value = saved;
+}
+
+function quick(text) {
+  navigator.clipboard.writeText(text);
+  alert("Copied: " + text);
+}
+</script>
+
+</body>
+</html>
